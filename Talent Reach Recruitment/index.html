@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>Talent Reach Recruitment</title>
+<meta name="description" content="Talent Reach Recruitment recruits permanent staff for health and social care providers across the UK: support workers, care assistants, care coordinators, nurses and registered managers.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE  serious, scalable care-sector business: light, clean, confident
+   IDEA   the brand's navy and gold used as ink and accent on a bright page, like a well-run agency's printed brochure
+   PICTURE a choice of hero infographics (vetted profile, matching flow, career pathway, sector data) on a soft light panel
+   COLOUR white ground, pale #f5f7fb bands, navy #0b1b33 ink, gold #d9b262 accent, green only for "verified"
+   TYPE   Plus Jakarta Sans throughout, bold headings, regular body
+   LAYOUT white header; hero words left / graphic right on laptop, stacked on phone; light sections; navy kept for a few accent cards and the footer */
+:root{color-scheme:light;--navy:#0b1b33;--navy2:#16325e;--gold:#d9b262;--gold2:#ecd08f;--bg:#fff;--ink:#0b1b33;--soft:#56627a;--panel:#f5f7fb;--line:#e1e6ee;--accent:#9a7425}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Plus Jakarta Sans","Segoe UI",system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:"Plus Jakarta Sans","Segoe UI",system-ui,sans-serif;font-weight:800;line-height:1.12;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,4.8vw,52px)}
+h2{font-size:clamp(28px,3.4vw,38px)}
+h3{font-size:19px;font-weight:700;letter-spacing:-.01em}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(44px,6vw,88px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.lead{font-size:17px;color:var(--soft);max-width:62ch;margin-top:14px}
+.head{display:grid;gap:4px;margin-bottom:clamp(26px,3vw,40px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 22px;border-radius:8px;font:700 15px/1.2 "Plus Jakarta Sans",sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.btn.gold{background:var(--gold);color:var(--navy)}
+.btn.gold:hover{background:var(--gold2)}
+.btn.line{border-color:var(--navy);color:var(--navy);background:transparent}
+.btn.line:hover{background:var(--navy);color:#fff}
+.side.client .btn.line,.cta-box .btn.line{border-color:var(--gold);color:#fff}
+.cta-box .btn.line:hover{background:rgba(217,178,98,.16)}
+.btn.navy{background:var(--navy);color:#fff}
+.btn.navy:hover{background:var(--navy2)}
+.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+/* header */
+.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.97);border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
+.bar{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);max-width:1340px;margin:0 auto}
+.bar .logo img{height:48px;width:auto}
+.nav{display:flex;gap:2px;margin-left:auto;flex-wrap:wrap}
+.nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:14px;padding:10px 10px;border-radius:6px}
+.nav a:hover{color:var(--accent);background:var(--panel)}
+.menu{display:none;margin-left:auto;background:#fff;border:1px solid var(--line);color:var(--ink);border-radius:8px;min-height:44px;padding:0 14px;font:700 14px "Plus Jakarta Sans",sans-serif}
+@media(max-width:960px){.nav{display:none;position:absolute;left:0;right:0;top:100%;background:#fff;flex-direction:column;padding:8px max(5vw,16px) 18px;border-bottom:1px solid var(--line);box-shadow:0 12px 24px rgba(11,27,51,.08)}.nav.open{display:flex}.nav a{font-size:16px;padding:12px 4px}.menu{display:block}.bar .cta{display:none}}
+/* hero */
+.hero{background:linear-gradient(180deg,#f5f7fb 0%,#fff 100%);border-bottom:1px solid var(--line)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero .lead{max-width:54ch}
+.paths{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.checks{display:flex;flex-wrap:wrap;gap:10px 22px;margin:26px 0 0;padding:0;list-style:none;color:var(--soft);font-size:14px;font-weight:500}
+.checks li{display:flex;align-items:center;gap:8px}
+.checks li::before{content:"";width:8px;height:8px;background:var(--gold);transform:rotate(45deg);flex:none}
+.art{width:100%}
+.art svg{width:100%;height:auto;display:block;font-family:"Plus Jakarta Sans","Segoe UI",system-ui,sans-serif}
+.art figcaption{font-size:13px;color:var(--soft);text-align:right;margin-top:4px}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+/* split */
+.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.side{border:1px solid var(--line);border-radius:12px;padding:clamp(22px,3vw,36px);display:flex;flex-direction:column;gap:16px;background:var(--bg)}
+.side.client{background:var(--navy);color:#fff;border-color:var(--navy)}
+.side.client li{color:#c9d3e3}
+.side ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.side li{padding-left:22px;position:relative;color:var(--soft)}
+.side li::before{content:"";position:absolute;left:2px;top:.6em;width:8px;height:8px;background:var(--gold);transform:rotate(45deg)}
+.side .btn{align-self:flex-start;margin-top:auto}
+.tag{font-weight:700;font-size:14px;color:var(--accent)}
+.side.client .tag{color:var(--gold)}
+@media(max-width:760px){.split{grid-template-columns:minmax(0,1fr)}}
+/* roles */
+.alt{background:var(--panel)}
+.roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.role{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:22px;display:grid;gap:8px;align-content:start}
+.role .ic{width:44px;height:44px}
+.role p{color:var(--soft);font-size:15px}
+.role .lvl{font-size:13px;font-weight:700;color:var(--accent)}
+/* settings */
+.settings{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:2px solid var(--gold)}
+.set{padding:24px 22px 8px 0;display:grid;gap:10px;align-content:start}
+.set+.set{padding-left:22px;border-left:1px solid var(--line)}
+.set .ic{width:56px;height:56px}
+.set p{color:var(--soft);font-size:15px}
+.set .reg{font-size:13px;font-weight:700;color:var(--accent)}
+@media(max-width:900px){.settings{grid-template-columns:repeat(2,minmax(0,1fr))}.set:nth-child(3){padding-left:0;border-left:0}}
+@media(max-width:520px){.settings{grid-template-columns:minmax(0,1fr)}.set,.set+.set{padding:20px 0 8px;border-left:0;border-bottom:1px solid var(--line)}}
+/* services */
+.svc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.card{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg);display:flex;flex-direction:column}
+.card .top2{background:var(--navy);color:#fff;padding:22px 26px;display:flex;justify-content:space-between;align-items:center;gap:14px}
+.card .top2 h3{color:#fff}
+.card .top2 span{color:var(--gold);font-weight:700;font-size:14px;white-space:nowrap}
+.card .body{padding:22px 26px;display:grid;gap:12px}
+.card .body p{color:var(--soft)}
+.card ul{margin:0;padding-left:20px;color:var(--soft);display:grid;gap:6px}
+.both{margin-top:20px;padding:18px 22px;border-left:3px solid var(--gold);background:#fff;border-radius:0 8px 8px 0;color:var(--soft)}
+.both b{color:var(--ink)}
+@media(max-width:760px){.svc{grid-template-columns:minmax(0,1fr)}}
+/* process */
+.proc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,56px)}
+.steps{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:0;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;padding:16px 0;border-top:1px solid var(--line)}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--panel);border:2px solid var(--gold);font-weight:800;font-size:17px;color:var(--navy)}
+.steps b{display:block;margin-bottom:2px}
+.steps span{color:var(--soft);font-size:15px}
+@media(max-width:760px){.proc{grid-template-columns:minmax(0,1fr)}}
+/* vetting */
+.vgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px}
+.v{background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px;display:grid;grid-template-columns:36px minmax(0,1fr);gap:4px 14px;align-content:start}
+.v::before{content:"";grid-row:1/3;width:32px;height:32px;border-radius:50%;background:#1e8e5a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M10 16.5l4 4 8-9' stroke='%23fff' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat}
+.v b{font-weight:700}
+.v span{color:var(--soft);font-size:15px}
+/* facts */
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;border-top:2px solid var(--gold);padding-top:26px}
+.fact .n{font-weight:800;font-size:clamp(40px,5vw,56px);line-height:1;letter-spacing:-.03em;color:var(--navy);white-space:nowrap}
+.fact:nth-child(2) .n{color:var(--accent)}
+.fact p{color:var(--soft);margin-top:10px;font-size:15px}
+.src{font-size:13px;color:var(--soft);margin-top:22px}
+@media(max-width:760px){.facts{grid-template-columns:minmax(0,1fr)}}
+/* forms */
+.formwrap{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+.next h3{margin-bottom:4px}
+@media(max-width:860px){.formwrap{grid-template-columns:minmax(0,1fr)}}
+fieldset.grp{border:0;padding:0;margin:0;display:grid;gap:14px}
+fieldset.grp[hidden]{display:none}
+label.type select{font-weight:600;border:2px solid var(--gold);background:#fffdf6}
+form{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:clamp(20px,3vw,32px);display:grid;gap:14px}
+form h3{margin-bottom:2px}
+form .note{color:var(--soft);font-size:14px}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+label{display:grid;gap:6px;font-weight:600;font-size:14px}
+input,select,textarea{font:16px "Plus Jakarta Sans",sans-serif;color:var(--ink);background:#fff;border:1px solid #b9c3d2;border-radius:8px;padding:11px 12px;min-height:46px;width:100%}
+textarea{min-height:96px;resize:vertical}
+fieldset{border:0;padding:0;margin:0;display:grid;gap:8px}
+legend{font-weight:600;font-size:14px;margin-bottom:6px}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pills label{display:flex;align-items:center;gap:8px;font-weight:500;border:1px solid var(--line);border-radius:999px;padding:8px 14px;min-height:44px;cursor:pointer}
+.pills input{width:18px;height:18px;min-height:0;margin:0;accent-color:#b08a3a}
+.consent{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14px;color:var(--soft)}
+.consent input{width:20px;height:20px;min-height:0;margin-top:2px;flex:none;accent-color:#b08a3a}
+.err{color:#b42318;font-size:14px;font-weight:600}
+.done{display:none;border:1px solid var(--gold);background:var(--panel);border-radius:8px;padding:16px;gap:10px}
+.done.show{display:grid}
+.done pre{white-space:pre-wrap;font:13px/1.5 ui-monospace,Menlo,monospace;margin:0;max-height:180px;overflow:auto;background:#fff;padding:10px;border-radius:6px;border:1px solid var(--line)}
+.done .acts{display:flex;flex-wrap:wrap;gap:10px}
+@media(max-width:520px){.row{grid-template-columns:minmax(0,1fr)}}
+/* contact + footer */
+.contact{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.cl{display:grid;gap:0;margin-top:22px}
+.cl div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:10px;padding:12px 0;border-top:1px solid var(--line)}
+.cl .k{font-weight:700}
+.cl a{color:var(--accent);font-weight:700;overflow-wrap:anywhere}
+.cta-box{background:var(--navy);color:#fff;border-radius:14px;padding:clamp(24px,3vw,36px);display:grid;gap:14px}
+.cta-box h3{color:#fff;font-size:24px}
+.cta-box p{color:#c9d3e3}
+.cta-box .paths{margin-top:6px}
+@media(max-width:820px){.contact{grid-template-columns:minmax(0,1fr)}}
+footer{background:var(--navy);color:#aab6c9;font-size:14px}
+.foot{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:28px}
+.foot img{height:52px;width:auto;margin-bottom:14px}
+.foot h4{color:#fff;font:700 15px "Plus Jakarta Sans",sans-serif;margin:0 0 10px}
+.foot ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.foot a{color:#d6deea;text-decoration:none}
+.foot a:hover{color:var(--gold2)}
+.legal{border-top:1px solid rgba(255,255,255,.1);margin-top:30px;padding-top:18px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+@media(max-width:820px){.foot{grid-template-columns:repeat(2,minmax(0,1fr))}.foot>div:first-child{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="bar">
+    <a class="logo" href="#home" aria-label="Talent Reach Recruitment home"><img src="logo.svg" alt="Talent Reach Recruitment" width="173" height="48"></a>
+    <button class="menu" id="menuBtn" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="#find-work">Find work</a>
+      <a href="#hire-staff">Hire staff</a>
+      <a href="#roles">Roles</a>
+      <a href="#settings">Care settings</a>
+      <a href="#services">How we recruit</a>
+      <a href="#vetting">Our checks</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="btn gold cta" href="#register">Register now</a>
+  </div>
+</header>
+
+<main id="home">
+<section class="band hero">
+  <div class="wrap">
+    <div class="copy">
+      <h1>The right people for every care setting</h1>
+      <p class="lead">Talent Reach places support workers, care assistants, care coordinators, nurses and registered managers into care homes, supported living, home care and children's services across the UK, in permanent, full-time roles.</p>
+      <div class="paths">
+        <a class="btn gold" href="#register" data-form="cand">I'm looking for work</a>
+        <a class="btn line" href="#register" data-form="client">I need care staff</a>
+      </div>
+      <ul class="checks">
+        <li>Permanent, full-time roles</li>
+        <li>Frontline to management</li>
+        <li>Fully vetted candidates</li>
+      </ul>
+    </div>
+    <figure class="art" style="margin:0"><svg viewBox="0 0 560 460" role="img" aria-label="Candidates in five role groups pass through TalentReach vetting and are matched to four care settings">
+<defs><filter id="sh2" x="-20%" y="-30%" width="140%" height="170%"><feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#0b1b33" flood-opacity=".10"/></filter>
+<linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#16325e"/><stop offset="1" stop-color="#0b1b33"/></linearGradient></defs>
+<g fill="none" stroke-width="2">
+<g stroke="#c4d0e2"><path d="M170 92 C 200 92, 185 230, 204 230"/><path d="M170 162 C 195 162, 185 230, 204 230"/><path d="M170 232 C 185 232, 190 230, 204 230"/><path d="M170 302 C 195 302, 185 230, 204 230"/><path d="M170 372 C 200 372, 185 230, 204 230"/></g>
+<g stroke="#d9b262"><path d="M356 230 C 375 230, 365 112, 376 112"/><path d="M356 230 C 372 230, 370 196, 376 196"/><path d="M356 230 C 372 230, 370 280, 376 280"/><path d="M356 230 C 375 230, 365 364, 376 364"/></g>
+</g>
+<g font-size="15" font-weight="600" fill="#0b1b33" text-anchor="middle">
+<g filter="url(#sh2)"><rect x="10" y="70" width="160" height="44" rx="22" fill="#fff" stroke="#d6deea"/><rect x="10" y="140" width="160" height="44" rx="22" fill="#fff" stroke="#d6deea"/><rect x="10" y="210" width="160" height="44" rx="22" fill="#fff" stroke="#d6deea"/><rect x="10" y="280" width="160" height="44" rx="22" fill="#fff" stroke="#d6deea"/><rect x="10" y="350" width="160" height="44" rx="22" fill="#fff" stroke="#d6deea"/></g>
+<text x="90" y="97">Support workers</text><text x="90" y="167">Care assistants</text><text x="90" y="237">Nurses</text><text x="90" y="307">Coordinators</text><text x="90" y="377">Managers</text>
+</g>
+<circle cx="280" cy="230" r="96" fill="none" stroke="#d9b262" stroke-width="1.5" stroke-dasharray="4 6"/>
+<circle cx="280" cy="230" r="78" fill="url(#g2)"/>
+<path d="M280 172 L286 193 L307 199 L286 205 L280 226 L274 205 L253 199 L274 193Z" fill="#d9b262"/>
+<text x="280" y="252" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">Vetted &amp;</text>
+<text x="280" y="272" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">matched</text>
+<g font-size="14" font-weight="600" fill="#0b1b33">
+<g filter="url(#sh2)"><rect x="376" y="84" width="180" height="56" rx="12" fill="#fff"/><rect x="376" y="168" width="180" height="56" rx="12" fill="#fff"/><rect x="376" y="252" width="180" height="56" rx="12" fill="#fff"/><rect x="376" y="336" width="180" height="56" rx="12" fill="#fff"/></g>
+<rect x="386" y="96" width="32" height="32" rx="8" fill="#eef3fa"/><path d="M392 114l10-9 10 9v9h-20z" fill="#0b1b33"/><rect x="399" y="116" width="6" height="7" fill="#d9b262"/>
+<rect x="386" y="180" width="32" height="32" rx="8" fill="#eef3fa"/><rect x="394" y="186" width="16" height="20" fill="#0b1b33"/><g fill="#d9b262"><rect x="397" y="190" width="4" height="4"/><rect x="403" y="190" width="4" height="4"/><rect x="397" y="197" width="4" height="4"/><rect x="403" y="197" width="4" height="4"/></g>
+<rect x="386" y="264" width="32" height="32" rx="8" fill="#eef3fa"/><path d="M392 282l10-9 10 9v9h-20z" fill="#0b1b33"/><path d="M402 289c-3-2-4-3-4-5a2 2 0 0 1 4-1 2 2 0 0 1 4 1c0 2-1 3-4 5z" fill="#d9b262"/>
+<rect x="386" y="348" width="32" height="32" rx="8" fill="#eef3fa"/><circle cx="398" cy="359" r="4" fill="#0b1b33"/><circle cx="408" cy="362" r="3" fill="#d9b262"/><path d="M392 374c0-5 3-7 6-7s6 2 6 7z" fill="#0b1b33"/><path d="M404 374c0-4 2-5 4-5s4 1 4 5z" fill="#d9b262"/>
+<text x="428" y="117">Care homes</text><text x="428" y="201">Supported living</text><text x="428" y="285">Home care</text><text x="428" y="369">Children's homes</text>
+</g>
+</svg>
+</figure>
+  </div>
+</section>
+
+<section class="band" id="find-work">
+  <div class="wrap">
+    <div class="head">
+      <h2>Two ways we work with you</h2>
+      <p class="lead">Whether you're looking for your next role in care or your next team member, you deal with one team that knows the sector.</p>
+    </div>
+    <div class="split">
+      <div class="side">
+        <span class="tag">For candidates</span>
+        <h3>Find care work that fits your life</h3>
+        <ul>
+          <li>Permanent, full-time jobs with care providers who want you to stay and progress</li>
+          <li>Roles from new support workers to experienced registered managers</li>
+          <li>We never charge you a fee for finding you work</li>
+          <li>Help with your compliance file: DBS, references, right to work and training records</li>
+          <li>A named consultant who answers your calls</li>
+        </ul>
+        <a class="btn navy" href="#register" data-form="cand">Register as a candidate</a>
+      </div>
+      <div class="side client" id="hire-staff">
+        <span class="tag">For care providers</span>
+        <h3>Staff your service with people you can trust</h3>
+        <ul>
+          <li>Permanent hires who join your team, on your payroll, for the long term</li>
+          <li>Recruitment for frontline, coordinator, clinical and management roles</li>
+          <li>Every candidate vetted and matched to your setting and the people you support</li>
+          <li>Clear terms of business agreed before we introduce anyone</li>
+          <li>One point of contact for every vacancy</li>
+        </ul>
+        <a class="btn gold" href="#register" data-form="client">Request staff</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="roles">
+  <div class="wrap">
+    <div class="head">
+      <h2>Roles we recruit for</h2>
+      <p class="lead">From the frontline to the registered manager's office, we focus on the roles care services find hardest to fill.</p>
+    </div>
+    <div class="roles" id="roleGrid"></div>
+  </div>
+</section>
+
+<section class="band" id="settings">
+  <div class="wrap">
+    <div class="head">
+      <h2>Care settings we recruit for</h2>
+      <p class="lead">We match each candidate's experience to the setting, because supporting someone in their own home calls for different strengths from a busy nursing floor.</p>
+    </div>
+    <div class="settings" id="setGrid"></div>
+  </div>
+</section>
+
+<section class="band alt" id="services">
+  <div class="wrap">
+    <div class="head">
+      <h2>Permanent recruitment, done properly</h2>
+      <p class="lead">We only recruit for permanent, full-time roles. That focus means better-matched candidates and new starters who stay.</p>
+    </div>
+    <div class="svc">
+      <div class="card">
+        <div class="top2"><h3>Frontline &amp; clinical roles</h3><span>Permanent</span></div>
+        <div class="body">
+          <p>Support workers, care assistants, home carers, seniors, team leaders and nurses, recruited into permanent, full-time posts on your own payroll.</p>
+          <ul>
+            <li>Candidates matched to your setting, values and the people you support</li>
+            <li>Full compliance checks completed before you meet anyone</li>
+            <li>Interviews arranged around your rota</li>
+            <li>Support with offers and start dates</li>
+          </ul>
+        </div>
+      </div>
+      <div class="card">
+        <div class="top2"><h3>Coordinators &amp; management</h3><span>Permanent</span></div>
+        <div class="body">
+          <p>Care coordinators, deputy managers and registered managers, found through targeted search as well as advertising, for the posts that shape your service.</p>
+          <ul>
+            <li>Confidential searches for experienced leaders</li>
+            <li>Screening against regulatory and leadership experience</li>
+            <li>Shortlists you can interview with confidence</li>
+            <li>Help through notice periods and handovers</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <p class="both"><b>Our fees:</b> care providers pay a one-off introduction fee when they hire a candidate we introduce. Fees are set out in our terms of business, agreed in writing before we introduce anyone. Candidates never pay us.</p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap proc">
+    <div>
+      <h2>How it works for candidates</h2>
+      <ol class="steps">
+        <li><div><b>Register</b><span>Send your details and the type of work you want. It takes a few minutes.</span></div></li>
+        <li><div><b>Talk to a consultant</b><span>We learn about your experience, the settings you enjoy and when you can work.</span></div></li>
+        <li><div><b>Compliance checks</b><span>We complete your DBS, references, right to work and training checks with you.</span></div></li>
+        <li><div><b>Start your new job</b><span>We put you forward for roles that fit, prepare you for interview and stay in touch once you've started.</span></div></li>
+      </ol>
+    </div>
+    <div>
+      <h2>How it works for care providers</h2>
+      <ol class="steps">
+        <li><div><b>Tell us what you need</b><span>The role, setting, hours, start date and any specialist skills required.</span></div></li>
+        <li><div><b>Agree terms</b><span>We send our terms of business, with our fees set out in writing.</span></div></li>
+        <li><div><b>Receive a shortlist</b><span>You interview vetted candidates matched to your setting, then choose and employ the right person.</span></div></li>
+        <li><div><b>Ongoing support</b><span>We follow up on every placement and act quickly on any feedback.</span></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="vetting">
+  <div class="wrap">
+    <div class="head">
+      <h2>Our checks before anyone starts</h2>
+      <p class="lead">The people our candidates support are often vulnerable. These are the checks we complete on every candidate before introducing them to you.</p>
+    </div>
+    <div class="vgrid" id="vetGrid"></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="head">
+      <h2>Care needs more people, and it will keep needing them</h2>
+      <p class="lead">The latest workforce figures for adult social care in England show why reliable recruitment matters to every provider.</p>
+    </div>
+    <div class="facts">
+      <div class="fact"><div class="n">6.2%</div><p>Adult social care vacancy rate in 2025/26. That's the lowest since 2015/16, but still around three times the rate in the wider economy.</p></div>
+      <div class="fact"><div class="n">410,000</div><p>Extra posts the sector is projected to need by 2040 to meet the needs of England's ageing population.</p></div>
+      <div class="fact"><div class="n">96,000</div><p>Vacant posts in adult social care on any given day in 2025/26, across care homes, home care and community services.</p></div>
+    </div>
+    <p class="src">Source: Skills for Care, The size and structure of the adult social care sector and workforce in England, 2026 (2025/26 data, published June 2026).</p>
+  </div>
+</section>
+
+<section class="band alt" id="register">
+  <div class="wrap">
+    <div class="head">
+      <h2>Get in touch</h2>
+      <p class="lead">Tell us who you are and what you need. A consultant will contact you, usually within one working day.</p>
+    </div>
+    <div class="formwrap">
+    <form id="enquiry" class="one" novalidate>
+      <label for="f_type" class="type">I am<select id="f_type" name="Enquiry type" required>
+        <option value="">Choose who you are</option>
+        <option value="candidate">A candidate looking for work</option>
+        <option value="client">A care provider or hiring manager looking for staff</option>
+      </select></label>
+
+      <div class="row">
+        <label for="f_name">Full name<input id="f_name" name="Name" autocomplete="name" required></label>
+        <label for="f_phone">Phone<input id="f_phone" name="Phone" type="tel" autocomplete="tel" required></label>
+      </div>
+      <label for="f_email">Email<input id="f_email" name="Email" type="email" autocomplete="email" required></label>
+
+      <fieldset class="grp" data-for="candidate" hidden disabled>
+        <p class="note">There is no charge to candidates for our work-finding services.</p>
+        <div class="row">
+          <label for="c_post">Postcode<input id="c_post" name="Postcode" autocomplete="postal-code" required></label>
+          <label for="c_role">Role you're looking for<select id="c_role" name="Role" required><option value="">Choose a role</option></select></label>
+        </div>
+        <div class="row">
+          <label for="c_notice">When could you start?<select id="c_notice" name="Availability"><option>Immediately</option><option>Within 4 weeks</option><option>1 to 3 months</option><option>Just looking for now</option></select></label>
+          <label for="c_rtw">Right to work in the UK?<select id="c_rtw" name="Right to work" required><option value="">Choose an answer</option><option>Yes</option><option>Yes, with a visa</option><option>Not yet</option></select></label>
+        </div>
+        <label for="c_msg">Experience (optional)<textarea id="c_msg" name="About me" placeholder="e.g. 3 years in supported living, Care Certificate, full UK driving licence"></textarea></label>
+        <label class="consent" for="c_ok"><input id="c_ok" type="checkbox" required><span>I agree that Talent Reach may store and use my details to find me work, as set out in the privacy notice.</span></label>
+      </fieldset>
+
+      <fieldset class="grp" data-for="client" hidden disabled>
+        <div class="row">
+          <label for="p_org">Organisation<input id="p_org" name="Organisation" autocomplete="organization" required></label>
+          <label for="p_job">Your job title<input id="p_job" name="Job title" autocomplete="organization-title"></label>
+        </div>
+        <div class="row">
+          <label for="p_set">Care setting<select id="p_set" name="Setting" required><option value="">Choose a setting</option></select></label>
+          <label for="p_role">Role needed<select id="p_role" name="Role" required><option value="">Choose a role</option></select></label>
+        </div>
+        <div class="row">
+          <label for="p_num">Number of positions<input id="p_num" name="Positions" type="number" min="1" value="1" inputmode="numeric"></label>
+          <label for="p_loc">Location / postcode<input id="p_loc" name="Location" required></label>
+        </div>
+        <label for="p_msg">Details (optional)<textarea id="p_msg" name="Details" placeholder="e.g. 2 full-time support workers, night rota, autism experience, salary range"></textarea></label>
+      </fieldset>
+
+      <p class="err" aria-live="polite"></p>
+      <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+      <button class="btn navy" type="submit" id="f_send">Send</button>
+      <div class="done" aria-live="polite"></div>
+    </form>
+    <aside class="next">
+      <h3>What happens next</h3>
+      <ol class="steps">
+        <li><div><b>We reply within one working day</b><span>By phone or email, Monday to Friday, 9am to 6pm.</span></div></li>
+        <li><div><b>Candidates</b><span>A short call about the work you want, then we help you complete your checks. We never charge you a fee.</span></div></li>
+        <li><div><b>Care providers</b><span>We confirm the role, send our terms of business and start finding vetted candidates.</span></div></li>
+      </ol>
+    </aside>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="contact">
+  <div class="wrap contact">
+    <div>
+      <h2>Contact Talent Reach</h2>
+      <p class="lead">Call, email or use the form above. We recruit for care services across the UK.</p>
+      <div class="cl" id="contactList"></div>
+    </div>
+    <div class="cta-box">
+      <h3>Ready to start?</h3>
+      <p>Candidates can register in a few minutes. Care providers can send a vacancy and hear back with availability and terms.</p>
+      <div class="paths">
+        <a class="btn gold" href="#register" data-form="cand">Register for work</a>
+        <a class="btn line" href="#register" data-form="client">Request staff</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band">
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <img src="logo-reversed.svg" alt="Talent Reach Recruitment" width="188" height="52">
+        <p>Permanent recruitment for health and social care providers across the UK.</p>
+      </div>
+      <div><h4>Candidates</h4><ul><li><a href="#register" data-form="cand">Register</a></li><li><a href="#roles">Roles</a></li><li><a href="#vetting">Our checks</a></li></ul></div>
+      <div><h4>Care providers</h4><ul><li><a href="#register" data-form="client">Request staff</a></li><li><a href="#services">How we recruit</a></li><li><a href="#settings">Care settings</a></li></ul></div>
+      <div><h4>Contact</h4><ul id="footContact"></ul></div>
+    </div>
+    <div class="legal">
+      <span>&copy; <span id="yr"></span> Talent Reach Recruitment Ltd. Registered in England and Wales, company number 17608165. Registered office: 282 Harehills Lane, Leeds LS9 7BD.</span>
+      
+    </div>
+  </div>
+</footer>
+
+<script>
+{
+/* ---- Edit these details once and they update everywhere on the site ---- */
+const CONTACT = {
+  email: "info@talentreach.co.uk",
+  /* FORMCARRY: paste your Formcarry form link between the quotes, e.g. "https://formcarry.com/s/AbC123xYz" */
+  formcarry: "PASTE-YOUR-FORMCARRY-LINK-HERE",
+  phone: "0113 532 8135",
+  hours: "Mon to Fri, 9am to 6pm",
+  area:  "UK-wide"
+};
+
+const icon = d => `<svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#0b1b33"/>${d}</svg>`;
+const G = "#d9b262", W = "#ffffff";
+const ROLES = [
+  {t:"Support workers", l:"Frontline", d:"Supporting adults and young people with learning disabilities, autism, mental health needs or physical disabilities to live independently.", i:`<circle cx="18" cy="17" r="5" fill="${W}"/><circle cx="31" cy="19" r="4" fill="${G}"/><path d="M10 35c0-6 4-10 8-10s8 4 8 10z" fill="${W}"/><path d="M25 35c0-5 3-8 6-8s6 3 6 8z" fill="${G}"/>`},
+  {t:"Senior support workers & team leaders", l:"Frontline leadership", d:"Leading shifts, supervising staff, administering medication and making sure support plans are followed.", i:`<circle cx="24" cy="16" r="5" fill="${W}"/><path d="M15 36c0-7 4-11 9-11s9 4 9 11z" fill="${W}"/><path d="M24 6l2 4 4 .5-3 3 1 4-4-2-4 2 1-4-3-3 4-.5z" fill="${G}"/>`},
+  {t:"Care assistants & HCAs", l:"Frontline", d:"Personal care, mobility and daily support in residential and nursing homes, hospitals and people's own homes.", i:`<rect x="13" y="12" width="22" height="26" rx="3" fill="${W}"/><rect x="21" y="17" width="6" height="16" fill="${G}"/><rect x="16" y="22" width="16" height="6" fill="${G}"/>`},
+  {t:"Home carers", l:"Domiciliary", d:"Visiting people in their own homes for personal care, medication prompts, meals and companionship, often with a driving requirement.", i:`<path d="M10 24l14-12 14 12" stroke="${W}" stroke-width="3" fill="none"/><rect x="15" y="23" width="18" height="14" fill="${W}"/><rect x="21" y="28" width="6" height="9" fill="${G}"/>`},
+  {t:"Care coordinators & schedulers", l:"Office & operations", d:"Planning rotas and visit runs, matching carers to clients and keeping families and commissioners informed.", i:`<rect x="11" y="13" width="26" height="24" rx="3" fill="${W}"/><rect x="11" y="13" width="26" height="6" fill="${G}"/><g fill="#0b1b33"><rect x="15" y="23" width="4" height="4"/><rect x="22" y="23" width="4" height="4"/><rect x="29" y="23" width="4" height="4"/><rect x="15" y="30" width="4" height="4"/><rect x="22" y="30" width="4" height="4"/></g>`},
+  {t:"Registered nurses (RGN & RMN)", l:"Clinical", d:"NMC-registered nurses for nursing homes, mental health services and complex care, including clinical lead roles.", i:`<circle cx="24" cy="24" r="12" fill="${W}"/><rect x="21" y="16" width="6" height="16" fill="${G}"/><rect x="16" y="21" width="16" height="6" fill="${G}"/>`},
+  {t:"Deputy managers", l:"Management", d:"Running the service day to day alongside the registered manager, from supervision and audits to rotas and care planning.", i:`<rect x="12" y="15" width="24" height="20" rx="3" fill="${W}"/><rect x="20" y="11" width="8" height="5" rx="1" fill="${G}"/><path d="M17 26l5 4 9-9" stroke="${G}" stroke-width="3" fill="none"/>`},
+  {t:"Registered managers", l:"Management", d:"Experienced leaders registered with the regulator (CQC in England), accountable for the quality and safety of the service.", i:`<path d="M24 9l12 5v9c0 8-5 13-12 16-7-3-12-8-12-16v-9z" fill="${W}"/><path d="M18 24l4 4 8-8" stroke="${G}" stroke-width="3" fill="none"/>`}
+];
+const SETS = [
+  {t:"Residential & nursing homes", r:"Older people, dementia and nursing care", d:"Care assistants, seniors, nurses, activity coordinators and home managers for residential and nursing homes.", i:`<path d="M8 24L24 11l16 13" stroke="${W}" stroke-width="3" fill="none"/><rect x="12" y="23" width="24" height="15" fill="${W}"/><g fill="${G}"><rect x="15" y="26" width="5" height="5"/><rect x="28" y="26" width="5" height="5"/><rect x="21.5" y="30" width="5" height="8"/></g>`},
+  {t:"Supported living", r:"Learning disability, autism & mental health", d:"Support workers and team leaders who help people live as independently as possible in their own tenancies.", i:`<rect x="13" y="10" width="22" height="28" fill="${W}"/><g fill="${G}"><rect x="17" y="14" width="5" height="5"/><rect x="26" y="14" width="5" height="5"/><rect x="17" y="22" width="5" height="5"/><rect x="26" y="22" width="5" height="5"/><rect x="21.5" y="31" width="5" height="7"/></g>`},
+  {t:"Domiciliary & home care", r:"Care in people's own homes", d:"Home carers, field care supervisors and care coordinators for home care providers, including live-in care.", i:`<path d="M10 24l14-12 14 12" stroke="${W}" stroke-width="3" fill="none"/><rect x="15" y="23" width="18" height="15" fill="${W}"/><path d="M24 35c-5-3-7-5-7-8a3.5 3.5 0 0 1 7-1 3.5 3.5 0 0 1 7 1c0 3-2 5-7 8z" fill="${G}"/>`},
+  {t:"Children's residential homes", r:"Ofsted-regulated in England", d:"Residential support workers, team leaders and registered managers for children's homes, with the extra checks this work requires.", i:`<circle cx="19" cy="17" r="5" fill="${W}"/><circle cx="31" cy="21" r="3.5" fill="${G}"/><path d="M11 36c0-6 4-10 8-10s8 4 8 10z" fill="${W}"/><path d="M26 36c0-4 2-7 5-7s5 3 5 7z" fill="${G}"/>`}
+];
+const VET = [
+  ["Enhanced DBS", "Enhanced DBS check with the barred list check for adults, children or both, as the role requires."],
+  ["Right to work", "Identity and right to work in the UK confirmed before any work starts, including visa conditions."],
+  ["References", "Employment references covering recent work, with care-sector references wherever possible."],
+  ["Qualifications", "Training and qualifications verified, from the Care Certificate and mandatory training to NVQ/RQF diplomas."],
+  ["Professional registration", "NMC registration checked for every nurse before each placement."],
+  ["Interview & values", "A face-to-face or video interview focusing on experience, values and suitability for the setting."]
+];
+
+const roleGrid = document.getElementById("roleGrid");
+roleGrid.innerHTML = ROLES.map(r => `<div class="role">${icon(r.i)}<span class="lvl">${r.l}</span><h3>${r.t}</h3><p>${r.d}</p></div>`).join("");
+document.getElementById("setGrid").innerHTML = SETS.map(s => `<div class="set">${icon(s.i).replace('class="ic"','class="ic" width="56" height="56"')}<h3>${s.t}</h3><span class="reg">${s.r}</span><p>${s.d}</p></div>`).join("");
+document.getElementById("vetGrid").innerHTML = VET.map(v => `<div class="v"><b>${v[0]}</b><span>${v[1]}</span></div>`).join("");
+
+const opts = arr => arr.map(x => `<option>${x}</option>`).join("");
+const roleNames = ["Support worker","Senior support worker / team leader","Care assistant / HCA","Home carer","Care coordinator / scheduler","Field care supervisor","Registered nurse (RGN/RMN)","Deputy manager","Registered manager","Other"];
+document.getElementById("c_role").insertAdjacentHTML("beforeend", opts(roleNames));
+document.getElementById("p_role").insertAdjacentHTML("beforeend", opts(roleNames.concat("Several roles")));
+document.getElementById("p_set").insertAdjacentHTML("beforeend", opts(SETS.map(s => s.t).concat("Other")));
+
+const mail = `<a href="mailto:${CONTACT.email}">${CONTACT.email}</a>`;
+const tel = `<a href="tel:${CONTACT.phone.replace(/\s/g,"")}">${CONTACT.phone}</a>`;
+document.getElementById("contactList").innerHTML =
+  `<div><span class="k">Email</span><span>${mail}</span></div><div><span class="k">Phone</span><span>${tel}</span></div><div><span class="k">Hours</span><span>${CONTACT.hours}</span></div><div><span class="k">Coverage</span><span>${CONTACT.area}</span></div>`;
+document.getElementById("footContact").innerHTML = `<li>${mail}</li><li>${tel}</li><li>${CONTACT.hours}</li>`;
+document.getElementById("yr").textContent = new Date().getFullYear();
+
+/* mobile menu */
+const nav = document.getElementById("nav"), menuBtn = document.getElementById("menuBtn");
+menuBtn.addEventListener("click", () => { const o = nav.classList.toggle("open"); menuBtn.setAttribute("aria-expanded", o); });
+nav.addEventListener("click", e => { if (e.target.closest("a")) { nav.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false"); } });
+
+/* one form: the "I am" dropdown shows the matching fields; links can preselect it */
+const typeSel = document.getElementById("f_type");
+const setType = v => {
+  typeSel.value = v;
+  for (const g of document.querySelectorAll("fieldset.grp")) { const on = g.dataset.for === v; g.hidden = !on; g.disabled = !on; }
+  document.getElementById("f_send").textContent = v === "candidate" ? "Send my registration" : v === "client" ? "Send my staffing request" : "Send";
+};
+typeSel.addEventListener("change", () => setType(typeSel.value));
+document.addEventListener("click", e => { const t = e.target.closest("[data-form]"); if (t) setType(t.dataset.form === "cand" ? "candidate" : "client"); });
+
+/* forms: validate, then hand the message to the visitor's email app */
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+for (const form of document.querySelectorAll("form")) {
+  form.addEventListener("submit", e => {
+    e.preventDefault();
+    const err = form.querySelector(".err"), done = form.querySelector(".done");
+    const bad = [...form.querySelectorAll("[required]")].filter(el => !el.disabled && !el.closest("fieldset[disabled]")).find(el => el.type === "checkbox" ? !el.checked : !el.value.trim() || !el.checkValidity());
+    if (bad) {
+      const lab = bad.type === "checkbox" ? "the privacy consent" : bad.id === "f_type" ? "who you are" : (bad.closest("label")?.firstChild.textContent.trim() || "this field");
+      err.textContent = `Please complete ${lab.toLowerCase()}.`;
+      bad.focus(); return;
+    }
+    err.textContent = "";
+    const data = new FormData(form), lines = [], seen = {};
+    for (const [k, v] of data) { if (k === "_gotcha" || !String(v).trim()) continue; seen[k] = seen[k] ? seen[k] + ", " + v : v; }
+    const kind = typeSel.value === "candidate" ? "Candidate registration" : "Staffing request";
+    delete seen["Enquiry type"]; lines.push(`Enquiry: ${kind}`); for (const k in seen) lines.push(`${k}: ${seen[k]}`);
+    const subject = `${kind}: ${seen.Organisation ? seen.Organisation + " (" + seen.Name + ")" : seen.Name}`;
+    const body = lines.join("\n");
+    const fallback = () => {
+      const href = `mailto:${CONTACT.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      done.innerHTML = `<b>Nearly done: please send this to us by email.</b><p>Your email app should open with the message ready. If it doesn't, copy the text below and email it to ${esc(CONTACT.email)}.</p><pre>${esc(body)}</pre><div class="acts"><a class="btn navy" href="${esc(href)}">Open in email</a><button class="btn gold" type="button" data-copy>Copy text</button></div>`;
+      done.classList.add("show");
+      done.querySelector("[data-copy]").addEventListener("click", ev => {
+        navigator.clipboard?.writeText(`${subject}\n\n${body}`).then(() => ev.target.textContent = "Copied", () => ev.target.textContent = "Select the text to copy");
+      });
+      try { window.location.href = href; } catch (_) {}
+    };
+    if (!/^https:\/\/formcarry\.com\/s\/\w+/.test(CONTACT.formcarry)) { fallback(); return; }
+    const btn = document.getElementById("f_send"), label = btn.textContent;
+    btn.disabled = true; btn.textContent = "Sending…";
+    fetch(CONTACT.formcarry, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify(Object.assign({ "Enquiry": kind, "_subject": subject, "_gotcha": data.get("_gotcha") || "" }, seen))
+    }).then(r => r.json().catch(() => ({})).then(j => ({ ok: r.ok, j })))
+      .then(({ ok, j }) => {
+        if (!ok || (j.code && j.code !== 200)) throw new Error("send failed");
+        form.reset(); setType("");
+        done.innerHTML = `<b>Thank you, we've received your ${kind === "Candidate registration" ? "registration" : "request"}.</b><p>A consultant will contact you, usually within one working day (Monday to Friday, 9am to 6pm).</p>`;
+        done.classList.add("show");
+        done.scrollIntoView({ behavior: "smooth", block: "center" });
+      })
+      .catch(() => fallback())
+      .finally(() => { btn.disabled = false; btn.textContent = label; });
+  });
+}
+}
+</script>
+</body>
+</html>
