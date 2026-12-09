@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Make a reference link | Talent Reach</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#f5f7fb;color:#0b1b33;font:16px/1.6 "Plus Jakarta Sans","Segoe UI",system-ui,sans-serif}
+main{max-width:720px;margin:0 auto;padding:32px max(5vw,16px) 64px}
+img{height:44px;display:block;margin-bottom:22px}
+h1{font-size:30px;line-height:1.15;margin:0 0 6px;letter-spacing:-.02em}
+p.s{color:#56627a;margin:0 0 22px}
+.card{background:#fff;border:1px solid #d5dce7;border-radius:12px;padding:22px;margin-bottom:18px}
+label{display:block;font-weight:600;font-size:14px;margin-bottom:14px}
+input,select,textarea{display:block;width:100%;margin-top:6px;font:500 16px/1.4 inherit;font-family:inherit;border:1.5px solid #d5dce7;border-radius:8px;padding:11px 12px;min-height:46px;color:#0b1b33;background:#fff}
+textarea{min-height:230px;font-size:14px;line-height:1.5}
+button{font:700 15px/1.2 inherit;font-family:inherit;min-height:46px;padding:0 20px;border-radius:8px;border:0;background:#0b1b33;color:#fff;cursor:pointer;margin:4px 8px 4px 0}
+button.g{background:#d9b262;color:#0b1b33}
+button:focus-visible,input:focus,select:focus,textarea:focus{outline:3px solid #d9b262;outline-offset:1px}
+.n{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#0b1b33;color:#fff;font-size:13px;margin-right:8px}
+h2{font-size:18px;margin:0 0 12px}
+#link{font-weight:600;word-break:break-all;background:#eef2f8;border-radius:8px;padding:12px;margin:0 0 10px;font-size:14px}
+.ok{color:#1e6b45;font-weight:700;font-size:14px}
+</style>
+</head>
+<body>
+<main>
+<img src="logo.svg" alt="Talent Reach Recruitment">
+<h1>Make a reference link</h1>
+<p class="s">For Talent Reach staff. Type the candidate's name, then copy the link or the ready-made email and send it to the referee.</p>
+
+<div class="card">
+  <h2><span class="n">1</span>Who is the reference for?</h2>
+  <label>Candidate's full name<input type="text" id="cand" placeholder="e.g. Jane Smith" autocomplete="off"></label>
+  <label>Role they applied for<select id="role"><option>Support worker</option><option>Senior support worker / team leader</option><option>Care assistant / HCA</option><option>Home carer</option><option>Care coordinator</option><option>Registered nurse</option><option>Deputy manager</option><option>Registered manager</option></select></label>
+  <label>Referee's name (optional, for the email)<input type="text" id="refname" placeholder="e.g. Sarah"></label>
+</div>
+
+<div class="card">
+  <h2><span class="n">2</span>Copy and send</h2>
+  <p id="link">Type a name above and the link appears here.</p>
+  <button id="copyLink" type="button">Copy link</button>
+  <button id="copyEmail" class="g" type="button">Copy email text</button>
+  <span class="ok" id="msg" aria-live="polite"></span>
+  <label style="margin-top:16px">Email text (subject line first)<textarea id="email" readonly></textarea></label>
+</div>
+</main>
+<script>
+(function(){
+  var base = location.href.replace(/[^\/]*([?#].*)?$/, '') + 'reference.html';
+  var cand = document.getElementById('cand'), role = document.getElementById('role'), refname = document.getElementById('refname');
+  var linkP = document.getElementById('link'), email = document.getElementById('email'), msg = document.getElementById('msg');
+  var url = '';
+  function update(){
+    var c = cand.value.trim();
+    if (!c) { url = ''; linkP.textContent = 'Type a name above and the link appears here.'; email.value = ''; return; }
+    url = base + '?candidate=' + encodeURIComponent(c) + '&role=' + encodeURIComponent(role.value);
+    linkP.textContent = url;
+    var hi = refname.value.trim() ? 'Dear ' + refname.value.trim() + ',' : 'Hello,';
+    email.value = 'Subject: Reference request for ' + c + '\n\n' + hi + '\n\n' + c + ' has applied through Talent Reach Recruitment for a permanent ' + role.value.toLowerCase() + ' role and has given your name as a referee. They have agreed to us contacting you.\n\nAs the role involves working with adults or children at risk, we need a written reference before we can introduce them to an employer. The form takes about 5 minutes:\n\n' + url + '\n\nWe would be very grateful if you could complete it within 5 working days. If you would prefer to give the reference by phone, please call 0113 532 8135.\n\nThank you for your help.\n\nKind regards,\n\nHuda Abdi\nLead Recruiter, Talent Reach Recruitment\n0113 532 8135 | info@talentreach.co.uk';
+  }
+  [cand, role, refname].forEach(function(el){ el.addEventListener('input', update); el.addEventListener('change', update); });
+  function copy(text){
+    if (!text) { msg.textContent = 'Type the candidate\'s name first.'; return; }
+    (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(function(){ msg.textContent = 'Copied. Now paste it.'; }, function(){ email.select(); document.execCommand('copy'); msg.textContent = 'Copied. Now paste it.'; });
+  }
+  document.getElementById('copyLink').addEventListener('click', function(){ copy(url); });
+  document.getElementById('copyEmail').addEventListener('click', function(){ copy(email.value); });
+})();
+</script>
+</body>
+</html>
