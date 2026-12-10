@@ -26,7 +26,8 @@ h1{font-size:clamp(28px,4vw,38px);line-height:1.15;letter-spacing:-.02em;margin:
 .facts{display:flex;flex-wrap:wrap;gap:6px 20px;list-style:none;padding:0;margin:14px 0 0;color:var(--soft);font-size:14px}
 .facts li::before{content:"\25C6";color:var(--gold);margin-right:7px;font-size:11px}
 fieldset{background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px 22px 8px;margin:22px 0 0}
-legend{font-weight:800;font-size:18px;padding:0 8px;margin-left:-8px}
+legend{float:left;width:100%;display:flex;align-items:center;font-weight:800;font-size:18px;line-height:1.3;padding:0;margin:0 0 18px}
+legend + *{clear:both}
 legend .n{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--navy);color:#fff;font-size:14px;margin-right:8px}
 .hint{color:var(--soft);font-size:14px;margin:-4px 0 14px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
@@ -49,6 +50,8 @@ input:focus,select:focus,textarea:focus{outline:3px solid var(--gold);outline-of
 .rate input{accent-color:var(--navy);width:20px;height:20px}
 @media(max-width:640px){.rate thead{display:none}.rate tr{display:block;padding:10px 0;border-bottom:1px solid var(--line)}.rate td{display:inline-flex;align-items:center;gap:6px;border:0;padding:4px 10px 4px 0}.rate td:first-child{display:block;width:auto;padding-bottom:6px}.rate td[data-l]::after{content:attr(data-l);font-size:13px}}
 label.f.more{display:none;margin-top:10px}
+label.f.other{display:none}
+label.f.other.show{display:block}
 label.f.more.show{display:block}
 .check{display:flex;gap:12px;align-items:flex-start;font-size:15px;margin:0 0 16px}
 .check input{width:22px;height:22px;accent-color:var(--navy);flex:none;margin-top:2px}
@@ -89,9 +92,10 @@ footer a{color:inherit}
       <div class="grid">
         <label class="f">Candidate's full name <span class="req">*</span><input type="text" name="Candidate" id="cand" required autocomplete="off"></label>
         <label class="f">Role they have applied for <span class="req">*</span>
-          <select name="Role applied for" id="role" required>
+          <select name="Role applied for" id="role" required data-other="roleOther">
             <option>Support worker</option><option>Senior support worker / team leader</option><option>Care assistant / HCA</option><option>Home carer</option><option>Care coordinator</option><option>Registered nurse</option><option>Deputy manager</option><option>Registered manager</option><option>Other</option>
           </select></label>
+        <label class="f other" id="roleOther">Please give the role <span class="req">*</span><input type="text" name="Role applied for (other)"></label>
       </div>
     </fieldset>
 
@@ -104,7 +108,8 @@ footer a{color:inherit}
         <label class="f">Your work email <span class="req">*</span><input type="email" name="Referee email" required autocomplete="email"></label>
         <label class="f">Your phone number<input type="tel" name="Referee phone" autocomplete="tel"></label>
         <label class="f">How do you know the candidate? <span class="req">*</span>
-          <select name="Relationship" required><option value="">Choose one</option><option>I was their line manager</option><option>I am the registered manager</option><option>HR / personnel</option><option>Senior colleague</option><option>Other</option></select></label>
+          <select name="Relationship" required data-other="relOther"><option value="">Choose one</option><option>I was their line manager</option><option>I am the registered manager</option><option>HR / personnel</option><option>Senior colleague</option><option>Other</option></select></label>
+        <label class="f other" id="relOther">Please describe how you know them <span class="req">*</span><input type="text" name="Relationship (other)"></label>
       </div>
     </fieldset>
 
@@ -117,7 +122,8 @@ footer a{color:inherit}
       <label class="check" style="margin-top:-6px"><input type="checkbox" name="Still employed" value="Yes" id="still"> They still work for us</label>
       <div class="grid">
         <label class="f">Their job title <span class="req">*</span><input type="text" name="Job title held" required></label>
-        <label class="f">Type of service<select name="Service type"><option value="">Choose one</option><option>Supported living</option><option>Residential care home</option><option>Nursing home</option><option>Home care / domiciliary</option><option>Children's residential</option><option>Day service</option><option>NHS / hospital</option><option>Other</option></select></label>
+        <label class="f">Type of service<select name="Service type" data-other="svcOther"><option value="">Choose one</option><option>Supported living</option><option>Residential care home</option><option>Nursing home</option><option>Home care / domiciliary</option><option>Children's residential</option><option>Day service</option><option>NHS / hospital</option><option>Other</option></select></label>
+        <label class="f other" id="svcOther">Please describe the type of service <span class="req">*</span><input type="text" name="Service type (other)"></label>
       </div>
       <label class="f">Main duties <span class="req">*</span><textarea name="Main duties" required placeholder="For example: personal care, medication support, community activities, supporting people with learning disabilities or autism"></textarea></label>
       <label class="f" id="leaveBox">Reason for leaving <span class="req">*</span><input type="text" name="Reason for leaving" id="leave" required></label>
@@ -215,6 +221,12 @@ footer a{color:inherit}
     var showOn = q.getAttribute('data-yes') ? 'Yes' : 'No';
     var box = document.getElementById(q.getAttribute('data-yes') || q.getAttribute('data-no'));
     q.addEventListener('change', function(e){ if (e.target.type === 'radio') box.classList.toggle('show', e.target.value === showOn); });
+  });
+
+  document.querySelectorAll('select[data-other]').forEach(function(sel){
+    var box = document.getElementById(sel.getAttribute('data-other')), inp = box.querySelector('input');
+    function sync(){ var on = sel.value === 'Other'; box.classList.toggle('show', on); inp.required = on; if (!on) inp.value = ''; }
+    sel.addEventListener('change', sync); sync();
   });
 
   var form = document.getElementById('ref'), err = document.getElementById('err'), btn = document.getElementById('send'), done = document.getElementById('done');
